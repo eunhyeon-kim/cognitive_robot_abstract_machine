@@ -1,6 +1,9 @@
 """
 The HSR navigates from one piece of furniture to another in the kitchen environment,
-in MuJoCo.
+in MuJoCo, saying before each drive where it is about to drive to.
+
+The HSR says it out loud only where the robot's ROS workspace provides its voice, such
+as ``~/hsr_core/install/setup.bash``; elsewhere the sentences are logged.
 """
 
 from __future__ import annotations
@@ -18,6 +21,7 @@ from coraplex.robot_plans.actions.core.navigation import (
     PathPlanningNavigateAction,
 )
 from coraplex.robot_plans.actions.core.robot_body import MoveTorsoAction, ParkArmsAction
+from coraplex.robot_plans.actions.core.speech import SayAction
 from cramph.composites import Sequence
 from cramph.statechart import Statechart
 from krrood.entity_query_language.factories import a, variable
@@ -67,6 +71,25 @@ class SceneBody(StrEnum):
     """
 
 
+# %% what the robot says
+
+
+class Announcement(StrEnum):
+    """
+    What the HSR says right before it starts to drive.
+    """
+
+    DRIVING_TO_DINING_TABLE = "I will drive to the dining table."
+    """
+    Before the HSR drives within reach of the dining table.
+    """
+
+    DRIVING_TO_CUPBOARD = "I will drive to the cupboard."
+    """
+    Before the HSR drives within reach of the cupboard.
+    """
+
+
 # %% the demonstration
 
 
@@ -74,7 +97,8 @@ class SceneBody(StrEnum):
 class NavigationDemonstration(RobotDemonstration):
     """
     The HSR lowers its torso, parks its arm and drives to the dining table, then raises
-    its torso and drives on to the cupboard.
+    its torso and drives on to the cupboard, saying its :class:`Announcement` before
+    each drive.
     """
 
     used_robot: type[AbstractRobot] = HSRB
@@ -161,10 +185,12 @@ class NavigationDemonstration(RobotDemonstration):
                 nodes=[
                     MoveTorsoAction(torso_state=TorsoState.LOW),
                     ParkArmsAction(arms=robot.all_arms),
+                    SayAction(sentence=Announcement.DRIVING_TO_DINING_TABLE),
                     self.drive_within_reach(
                         furniture=dining_table, arm=arm, context=context
                     ),
                     MoveTorsoAction(torso_state=TorsoState.HIGH),
+                    SayAction(sentence=Announcement.DRIVING_TO_CUPBOARD),
                     self.drive_within_reach(
                         furniture=cupboard, arm=arm, context=context
                     ),
