@@ -2,8 +2,8 @@
 The HSR navigates from one piece of furniture to another in the kitchen environment,
 in MuJoCo, saying before each drive where it is about to drive to.
 
-The HSR says it out loud only where the robot's ROS workspace provides its voice, such
-as ``~/hsr_core/install/setup.bash``; elsewhere the sentences are logged.
+The HSR says it out loud only while a text-to-speech node listens on ``/tts_text``: on
+Toya ``ros2 run tts_example tts_node``, in simulation the same node run locally.
 """
 
 from __future__ import annotations
