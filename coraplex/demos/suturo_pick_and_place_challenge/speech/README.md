@@ -1,6 +1,7 @@
 # Speech in simulation
 
-`SayAction` publishes each sentence on `/tts_text`. The sentence is only heard if a text-to-speech
+`SayAction` (`say_action.py`) publishes each sentence on `/tts_text`. It lives here for now, until
+the same action arrives in coraplex through another team's pull request. The sentence is only heard if a text-to-speech
 node is listening on that topic.
 
 | Where the demo runs | What says the sentences |

@@ -1,5 +1,6 @@
 """
-Actions in which the robot talks to the people around it.
+The action in which the robot says a sentence. Kept with the demos for now, until the
+same action arrives in coraplex through another team's pull request.
 """
 
 from __future__ import annotations

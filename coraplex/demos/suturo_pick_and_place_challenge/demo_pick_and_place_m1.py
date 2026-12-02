@@ -3,7 +3,8 @@ The HSR navigates from one piece of furniture to another in the kitchen environm
 in MuJoCo, saying before each drive where it is about to drive to.
 
 The HSR says it out loud only while a text-to-speech node listens on ``/tts_text``: on
-Toya ``ros2 run tts_example tts_node``, in simulation the same node run locally.
+Toya ``ros2 run tts_example tts_node``, in simulation ``speech/local_tts_node.py`` (see
+``speech/README.md``).
 """
 
 from __future__ import annotations
@@ -21,7 +22,6 @@ from coraplex.robot_plans.actions.core.navigation import (
     PathPlanningNavigateAction,
 )
 from coraplex.robot_plans.actions.core.robot_body import MoveTorsoAction, ParkArmsAction
-from coraplex.robot_plans.actions.core.speech import SayAction
 from cramph.composites import Sequence
 from cramph.statechart import Statechart
 from krrood.entity_query_language.factories import a, variable
@@ -44,6 +44,7 @@ from semantic_digital_twin.semantic_annotations.semantic_annotations import (
 )
 from semantic_digital_twin.specifications.robots import RobotSpecification
 from semantic_digital_twin.specifications.worlds import WorldSpecification
+from speech.say_action import SayAction
 
 if TYPE_CHECKING:
     from coraplex.plans.executors import PlanExecutor
