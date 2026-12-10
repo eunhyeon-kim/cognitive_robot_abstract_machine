@@ -36,6 +36,7 @@ from coraplex.perception import (
 from coraplex.plans.context_extensions import RobotAccess
 from coraplex.plans.executors import (
     PhysicallySimulatedPlanExecutor,
+    RealRobotPlanExecutor,
     SimulatedPlanExecutor,
 )
 from coraplex.querying.grasp_closeness import GraspsByCloseness
@@ -109,7 +110,6 @@ from exceptions import (
     ObjectToDiscardNotSeen,
     ObjectToShelveNotSeen,
 )
-from hsr_gripper import HsrRealRobotPlanExecutor
 from perception.robot.perception_m1_robokudo.textured_objects import TexturedObject
 from perception.robot.shelf_ontology import (
     BreakfastCereal,
@@ -2261,7 +2261,7 @@ class DiscardingDemonstration(RobotDemonstration):
 
 
 def main(
-    executor_type: type[PlanExecutor] = HsrRealRobotPlanExecutor,
+    executor_type: type[PlanExecutor] = RealRobotPlanExecutor,
     collision_avoidance: bool = True,
     headless: bool = False,
 ) -> World:
