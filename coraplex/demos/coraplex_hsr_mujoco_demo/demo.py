@@ -194,6 +194,11 @@ class MilkTransportDemonstration(RobotDemonstration):
     down, in meters.
     """
 
+    torso_state_while_driving: TorsoState = TorsoState.HIGH
+    """
+    How high the torso stands while the robot drives.
+    """
+
     grasp_height: float = 0.05
     """
     How far above a carried object's origin the hand takes hold of it, in meters.
@@ -259,15 +264,16 @@ class MilkTransportDemonstration(RobotDemonstration):
 
     def build_statechart(self, context: StatechartContext) -> Statechart:
         """
-        Raise the torso, park the arm, and carry each carried object from the counter to
-        the table, parking the arm again after setting it down.
+        Move the torso to :attr:`torso_state_while_driving`, park the arm, and carry each
+        carried object from the counter to the table, parking the arm again after setting
+        it down.
         """
         hsrb = context.require_extension(extension_type=RobotAccess).robot
         statechart = Statechart(context=context)
         statechart.add_node(
             node=Sequence(
                 nodes=[
-                    MoveTorsoAction(torso_state=TorsoState.HIGH),
+                    MoveTorsoAction(torso_state=self.torso_state_while_driving),
                     ParkArmsAction(arms=hsrb.all_arms),
                     *(
                         action
