@@ -37,6 +37,7 @@ from coraplex.perception import (
 from coraplex.plans.context_extensions import RobotAccess
 from coraplex.plans.executors import (
     PhysicallySimulatedPlanExecutor,
+    RealRobotPlanExecutor,
     SimulatedPlanExecutor,
 )
 from coraplex.querying.grasp_closeness import GraspsByCloseness
@@ -107,7 +108,6 @@ from semantic_digital_twin.world_description.shape_collection import ShapeCollec
 from typing_extensions import TYPE_CHECKING, Iterable
 
 from exceptions import ObjectToDiscardNotSeen, ObjectToShelveNotSeen
-from hsr_gripper import HsrRealRobotPlanExecutor
 from perception.robot.shelf_ontology import (
     BreakfastCereal,
     BreakfastMilk,
@@ -2311,7 +2311,7 @@ class PickAndPlaceDemonstration(RobotDemonstration):
 
 
 def main(
-    executor_type: type[PlanExecutor] = HsrRealRobotPlanExecutor,
+    executor_type: type[PlanExecutor] = RealRobotPlanExecutor,
     collision_avoidance: bool = True,
     headless: bool = False,
 ) -> World:
